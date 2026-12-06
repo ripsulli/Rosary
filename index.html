@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Holy Rosary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0707;--ink:#d9cdbd;--dim:#8a7b6e;--red:#a3121a;--red2:#d42a2f;--gold:#9c7a4a;--line:#2b1e1c;
+--serif:"IM Fell English","Palatino Linotype",Georgia,serif;--cap:Cinzel,"Trajan Pro",Georgia,serif;--black:UnifrakturCook,"Old English Text MT",Georgia,serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.6rem;background:var(--bg);scrollbar-width:thin;scrollbar-color:#7a0f14 #0d0909}
+html::-webkit-scrollbar{width:14px}
+html::-webkit-scrollbar-track{background:#0d0909;border-left:1px solid var(--line)}
+html::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#5a0a0f,#a3121a 50%,#5a0a0f);border:3px solid #0d0909;border-radius:8px;box-shadow:inset 0 0 0 1px #d42a2f55}
+html::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#7a0f14,#d42a2f 50%,#7a0f14)}
+body{margin:0;color:var(--ink);font-family:var(--serif);background:radial-gradient(ellipse at 50% 0%,#3b1410 0,#1a0b0a 30%,#0a0707 70%) no-repeat,var(--bg);background-attachment:fixed}
+.frame{position:fixed;inset:10px;border:1px solid var(--gold);opacity:.35;pointer-events:none;z-index:20}
+.frame::after{content:"";position:absolute;inset:4px;border:1px solid var(--red);opacity:.7}
+#read{position:fixed;top:0;left:0;height:2px;width:0;background:var(--red2);z-index:30;box-shadow:0 0 8px var(--red2)}
+.wrap{max-width:660px;margin:0 auto;padding:0 1.5rem}
+header{text-align:center;padding:5rem 0 2rem}
+.cross{font-size:3rem;color:var(--red2);line-height:1;text-shadow:0 0 24px #a3121a}
+h1{font:700 clamp(3rem,15vw,6rem)/1 var(--black);margin:.6rem 0 .2rem;color:#e6d9c6;text-shadow:0 0 30px #7a0f14}
+.lat{font:italic 1.3rem var(--serif);color:var(--gold);margin:0}
+.orn{color:var(--red);letter-spacing:.9em;text-align:center;margin:1.6rem 0}
+.how{text-align:center;font-style:italic;color:var(--dim);font-size:1.15rem;margin:0 auto 1rem}
+h2.sect{font:600 clamp(1.2rem,5vw,1.7rem) var(--cap);letter-spacing:.24em;text-transform:uppercase;text-align:center;color:#ead9c4;margin:4rem 0 .2rem}
+.sect+.rule,.rule{color:var(--red);text-align:center;margin:0 0 1.4rem;letter-spacing:.6em}
+.pr{margin:2.2rem 0}
+.pr .lab{font:600 .8rem var(--cap);letter-spacing:.26em;text-transform:uppercase;color:var(--red2);text-align:center}
+.pr .rub{font-style:italic;color:var(--red2);text-align:center;font-size:1.1rem;margin:.2rem 0 .6rem}
+.pr p{font-size:clamp(1.3rem,4.5vw,1.55rem);line-height:1.55;margin:.5rem 0;hyphens:auto}
+.pr p.first::first-letter{font:700 3.4rem/.8 var(--black);color:var(--red2);float:left;padding:.3rem .45rem 0 0;text-shadow:0 0 14px #7a0f14}
+.pr+.pr{border-top:1px solid var(--line);padding-top:2rem}
+/* mystery tabs */
+.tabsbar{position:sticky;top:0;z-index:10;background:rgba(10,7,7,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--red);padding-top:env(safe-area-inset-top,0px)}
+.tabs{display:flex;justify-content:center;max-width:700px;margin:auto;overflow-x:auto}
+.tabs button{flex:1;position:relative;background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);padding:.95rem .5rem;font:600 .78rem var(--cap);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--red2)}
+.tabs .tg{display:block;font:italic .8rem var(--serif);letter-spacing:0;text-transform:none;color:var(--red2);margin-top:2px;min-height:1em}
+.today{text-align:center;font-style:italic;color:var(--dim);font-size:1.1rem;margin:1.4rem 0 0}
+.decade{margin:3.5rem 0;padding:1.6rem 0 .4rem;border-top:1px solid var(--gold)}
+.dh{text-align:center}
+.dh .num{font:700 4rem/1 var(--black);color:var(--red2);text-shadow:0 0 22px #7a0f14}
+.dh .ord{font:italic 1.2rem var(--serif);color:var(--gold)}
+.dh h3{font:600 clamp(1.3rem,5.5vw,1.9rem) var(--cap);letter-spacing:.14em;text-transform:uppercase;margin:.2rem 0 0;color:#ead9c4}
+.beads{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:1rem 0 .4rem}
+.beads i{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a2a26,#120b0a);border:1px solid #4a3732;cursor:pointer;transition:.2s}
+.beads i.big{width:23px;height:23px}
+.beads i.on{background:radial-gradient(circle at 35% 30%,#ef5a5a,#a3121a 55%,#4a070a);border-color:#d42a2f;box-shadow:0 0 10px #a3121a}
+.tap{text-align:center;font-style:italic;color:var(--dim);font-size:1rem;margin:0}
+footer{text-align:center;color:var(--dim);font:italic 1.1rem var(--serif);padding:3rem 0 5rem}
+</style>
+</head>
+<body>
+<div class="frame"></div><div id="read"></div>
+<div class="wrap">
+
+<header>
+<div class="cross">✠</div>
+<h1>The Holy Rosary</h1>
+<p class="lat">Ave Maria, gratia plena</p>
+<div class="orn">❦ ✠ ❦</div>
+<p class="how">Read down the page from beginning to end. The Mysteries are chosen for the day where you are; the others are one tap away.</p>
+</header>
+
+<h2 class="sect">The Opening</h2><div class="rule">❦</div>
+<div id="opening"></div>
+
+<h2 class="sect" id="mysteries">The Mysteries</h2><div class="rule">❦</div>
+</div>
+<div class="tabsbar"><div class="tabs" id="tabs" role="tablist"></div></div>
+<div class="wrap">
+<p class="today" id="today"></p>
+<div id="decades"></div>
+
+<h2 class="sect">The Closing</h2><div class="rule">❦</div>
+<div id="closing"></div>
+<footer>✠ &nbsp;Amen&nbsp; ✠</footer>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var P={
+sign:["In the name of the Father, and of the Son, and of the Holy Spirit. Amen."],
+creed:["I believe in God, the Father almighty, Creator of heaven and earth; and in Jesus Christ, His only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; on the third day He rose again from the dead; He ascended into heaven, and is seated at the right hand of God the Father almighty; from there He will come to judge the living and the dead.","I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen."],
+our:["Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."],
+hail:["Hail Mary, full of grace, the Lord is with thee. Blessed art thou amongst women, and blessed is the fruit of thy womb, Jesus.","Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."],
+glory:["Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen."],
+fat:["O my Jesus, forgive us our sins, save us from the fires of hell, lead all souls to heaven, especially those who are in most need of thy mercy. Amen."],
+queen:["Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.","<i>V.</i> Pray for us, O holy Mother of God.<br><i>R.</i> That we may be made worthy of the promises of Christ."],
+fin:["Let us pray. O God, whose only-begotten Son, by His life, death, and resurrection, has purchased for us the rewards of eternal life, grant, we beseech thee, that meditating upon these mysteries of the Most Holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen."]};
+var M={
+joyful:{n:"Joyful",d:[1,6],f:["The Annunciation","The Visitation","The Nativity","The Presentation in the Temple","The Finding in the Temple"]},
+luminous:{n:"Luminous",d:[4],f:["The Baptism of Jesus","The Wedding at Cana","The Proclamation of the Kingdom","The Transfiguration","The Institution of the Eucharist"]},
+sorrowful:{n:"Sorrowful",d:[2,5],f:["The Agony in the Garden","The Scourging at the Pillar","The Crowning with Thorns","The Carrying of the Cross","The Crucifixion and Death"]},
+glorious:{n:"Glorious",d:[3,0],f:["The Resurrection","The Ascension","The Descent of the Holy Spirit","The Assumption of Mary","The Coronation of Mary"]}};
+var DAY=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],ORD=["First","Second","Third","Fourth","Fifth"],NUM=["I","II","III","IV","V"];
+
+function pr(lab,rub,p,extra){
+ return'<div class="pr"><div class="lab">'+lab+'</div>'+(rub?'<div class="rub">'+rub+'</div>':"")+
+ p.map(function(x,j){return'<p class="'+(j?"":"first")+'">'+x+"</p>"}).join("")+(extra||"")+"</div>";
+}
+function beads(n,big){var s='<div class="beads">';if(big)s+='<i class="big"></i>';for(var k=0;k<n;k++)s+="<i></i>";return s+"</div>"}
+
+$("opening").innerHTML=
+ pr("Sign of the Cross","Hold the crucifix",P.sign)+
+ pr("The Apostles' Creed","Upon the crucifix",P.creed)+
+ pr("Our Father","The first large bead",P.our)+
+ pr("Hail Mary","Three times, upon the three small beads: for faith, hope and charity",P.hail,beads(3))+
+ pr("Glory Be","",P.glory);
+$("closing").innerHTML=
+ pr("Hail, Holy Queen","",P.queen)+
+ pr("Final Prayer","",P.fin)+
+ pr("Sign of the Cross","",P.sign);
+
+function showSet(k){
+ var m=M[k],h="";
+ m.f.forEach(function(f,d){
+  h+='<section class="decade"><div class="dh"><div class="num">'+NUM[d]+'</div><div class="ord">The '+ORD[d]+" "+m.n+' Mystery</div><h3>'+f+'</h3></div>'+
+  pr("Our Father","The large bead",P.our)+
+  pr("Hail Mary","Ten times, upon the ten small beads",P.hail,beads(10,0)+'<p class="tap">Tap each bead as you pray</p>')+
+  pr("Glory Be","",P.glory)+
+  pr("O My Jesus","The Fatima Prayer",P.fat)+'</section>';
+ });
+ $("decades").innerHTML=h;
+ Array.prototype.forEach.call($("tabs").children,function(b){b.setAttribute("aria-selected",b.dataset.k==k)});
+}
+var now=new Date(),d=now.getDay(),tz="",todayK="joyful";
+try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g," ")}catch(e){}
+Object.keys(M).forEach(function(k){
+ var b=document.createElement("button");b.setAttribute("role","tab");b.dataset.k=k;
+ var t=M[k].d.indexOf(d)>-1;if(t)todayK=k;
+ b.innerHTML=M[k].n+'<span class="tg">'+(t?"Today":"&nbsp;")+"</span>";
+ b.onclick=function(){showSet(k);var y=$("mysteries").getBoundingClientRect().top+scrollY;if(scrollY>y+80)scrollTo({top:y+60})};
+ $("tabs").appendChild(b);
+});
+var tr=M[todayK].d.map(function(x){return DAY[x]+"s"}).join(" &amp; ");
+$("today").innerHTML="It is "+DAY[d]+(tz?" in "+tz:"")+". The "+M[todayK].n+" Mysteries are traditionally prayed on "+tr+".";
+showSet(todayK);
+$("decades").addEventListener("click",function(e){if(e.target.tagName=="I")e.target.classList.toggle("on")});
+$("opening").addEventListener("click",function(e){if(e.target.tagName=="I")e.target.classList.toggle("on")});
+addEventListener("scroll",function(){var h=document.documentElement;$("read").style.width=(scrollY/(h.scrollHeight-innerHeight||1)*100)+"%"},{passive:true});
+})();
+</script>
+</body>
+</html>
