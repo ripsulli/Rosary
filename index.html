@@ -10,7 +10,7 @@
 --serif:"IM Fell English","Palatino Linotype",Georgia,serif;--cap:Cinzel,"Trajan Pro",Georgia,serif;--black:UnifrakturCook,"Old English Text MT",Georgia,serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:4.6rem;background:var(--bg);scrollbar-width:thin;scrollbar-color:#7a0f14 #0d0909}
+html{scroll-behavior:smooth;background:var(--bg);scrollbar-width:thin;scrollbar-color:#7a0f14 #0d0909}
 html::-webkit-scrollbar{width:14px}
 html::-webkit-scrollbar-track{background:#0d0909;border-left:1px solid var(--line)}
 html::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#5a0a0f,#a3121a 50%,#5a0a0f);border:3px solid #0d0909;border-radius:8px;box-shadow:inset 0 0 0 1px #d42a2f55}
@@ -35,8 +35,7 @@ h2.sect{font:600 clamp(1.2rem,5vw,1.7rem) var(--cap);letter-spacing:.24em;text-t
 .pr p.first::first-letter{font:700 3.4rem/.8 var(--black);color:var(--red2);float:left;padding:.3rem .45rem 0 0;text-shadow:0 0 14px #7a0f14}
 .pr+.pr{border-top:1px solid var(--line);padding-top:2rem}
 /* mystery tabs */
-.tabsbar{position:sticky;top:0;z-index:10;background:rgba(10,7,7,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--red);padding-top:env(safe-area-inset-top,0px)}
-.tabs{display:flex;justify-content:center;max-width:700px;margin:auto;overflow-x:auto}
+.tabs{display:flex;justify-content:center;border-bottom:1px solid var(--line);margin:0 0 .5rem;overflow-x:auto}
 .tabs button{flex:1;position:relative;background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);padding:.95rem .5rem;font:600 .78rem var(--cap);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--red2)}
 .tabs .tg{display:block;font:italic .8rem var(--serif);letter-spacing:0;text-transform:none;color:var(--red2);margin-top:2px;min-height:1em}
@@ -63,16 +62,14 @@ footer{text-align:center;color:var(--dim);font:italic 1.1rem var(--serif);paddin
 <h1>The Holy Rosary</h1>
 <p class="lat">Ave Maria, gratia plena</p>
 <div class="orn">❦ ✠ ❦</div>
-<p class="how">Read down the page from beginning to end. The Mysteries are chosen for the day where you are; the others are one tap away.</p>
+
 </header>
 
 <h2 class="sect">The Opening</h2><div class="rule">❦</div>
 <div id="opening"></div>
 
 <h2 class="sect" id="mysteries">The Mysteries</h2><div class="rule">❦</div>
-</div>
-<div class="tabsbar"><div class="tabs" id="tabs" role="tablist"></div></div>
-<div class="wrap">
+<div class="tabs" id="tabs" role="tablist"></div>
 <p class="today" id="today"></p>
 <div id="decades"></div>
 
@@ -101,7 +98,7 @@ glorious:{n:"Glorious",d:[3,0],f:["The Resurrection","The Ascension","The Descen
 var DAY=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],ORD=["First","Second","Third","Fourth","Fifth"],NUM=["I","II","III","IV","V"];
 
 function pr(lab,rub,p,extra){
- return'<div class="pr"><div class="lab">'+lab+'</div>'+(rub?'<div class="rub">'+rub+'</div>':"")+
+ return'<div class="pr"><div class="lab">'+lab+'</div>'+
  p.map(function(x,j){return'<p class="'+(j?"":"first")+'">'+x+"</p>"}).join("")+(extra||"")+"</div>";
 }
 function beads(n,big){var s='<div class="beads">';if(big)s+='<i class="big"></i>';for(var k=0;k<n;k++)s+="<i></i>";return s+"</div>"}
@@ -110,7 +107,7 @@ $("opening").innerHTML=
  pr("Sign of the Cross","Hold the crucifix",P.sign)+
  pr("The Apostles' Creed","Upon the crucifix",P.creed)+
  pr("Our Father","The first large bead",P.our)+
- pr("Hail Mary","Three times, upon the three small beads: for faith, hope and charity",P.hail,beads(3))+
+ pr("Hail Mary","",P.hail,beads(3))+
  pr("Glory Be","",P.glory);
 $("closing").innerHTML=
  pr("Hail, Holy Queen","",P.queen)+
@@ -120,26 +117,36 @@ $("closing").innerHTML=
 function showSet(k){
  var m=M[k],h="";
  m.f.forEach(function(f,d){
-  h+='<section class="decade"><div class="dh"><div class="num">'+NUM[d]+'</div><div class="ord">The '+ORD[d]+" "+m.n+' Mystery</div><h3>'+f+'</h3></div>'+
+  h+='<section class="decade"><div class="dh"><div class="num">'+NUM[d]+'</div><h3>'+f+'</h3></div>'+
   pr("Our Father","The large bead",P.our)+
-  pr("Hail Mary","Ten times, upon the ten small beads",P.hail,beads(10,0)+'<p class="tap">Tap each bead as you pray</p>')+
+  pr("Hail Mary","",P.hail,beads(10,0))+
   pr("Glory Be","",P.glory)+
   pr("O My Jesus","The Fatima Prayer",P.fat)+'</section>';
  });
  $("decades").innerHTML=h;
  Array.prototype.forEach.call($("tabs").children,function(b){b.setAttribute("aria-selected",b.dataset.k==k)});
 }
-var now=new Date(),d=now.getDay(),tz="",todayK="joyful";
+var now=new Date(),d=now.getDay(),tz="",todayK="joyful",why="";
+function addD(x,n){return new Date(x.getFullYear(),x.getMonth(),x.getDate()+n)}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),t=h+l-7*m+114;return new Date(y,Math.floor(t/31)-1,t%31+1)}
+(function(){
+ var today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),y=today.getFullYear();
+ if(d==0){
+  var E=easter(y),ash=addD(E,-46),xm=new Date(y,11,25),adv=addD(xm,-(xm.getDay()||7)-21),j6=new Date(y,0,6),bap=addD(j6,7-j6.getDay());
+  if(today>=ash&&today<E){todayK="sorrowful";why="in Lent"}
+  else if(today>=adv||today<=bap){todayK="joyful";why="in Advent or Christmastide"}
+  else todayK="glorious";
+ }else Object.keys(M).forEach(function(k){if(M[k].d.indexOf(d)>-1)todayK=k});
+})();
 try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g," ")}catch(e){}
 Object.keys(M).forEach(function(k){
  var b=document.createElement("button");b.setAttribute("role","tab");b.dataset.k=k;
- var t=M[k].d.indexOf(d)>-1;if(t)todayK=k;
+ var t=k==todayK;
  b.innerHTML=M[k].n+'<span class="tg">'+(t?"Today":"&nbsp;")+"</span>";
- b.onclick=function(){showSet(k);var y=$("mysteries").getBoundingClientRect().top+scrollY;if(scrollY>y+80)scrollTo({top:y+60})};
+ b.onclick=function(){showSet(k)};
  $("tabs").appendChild(b);
 });
-var tr=M[todayK].d.map(function(x){return DAY[x]+"s"}).join(" &amp; ");
-$("today").innerHTML="It is "+DAY[d]+(tz?" in "+tz:"")+". The "+M[todayK].n+" Mysteries are traditionally prayed on "+tr+".";
+$("today").innerHTML="Today is "+DAY[d]+(why?" "+why:"")+", and the "+M[todayK].n+" Mysteries are traditional.";
 showSet(todayK);
 $("decades").addEventListener("click",function(e){if(e.target.tagName=="I")e.target.classList.toggle("on")});
 $("opening").addEventListener("click",function(e){if(e.target.tagName=="I")e.target.classList.toggle("on")});
